@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AURO BAY RESORT Dashboard</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        h1 {
+            color: #123456;
+        }
+
+        /* Room layout */
+        .room-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Common room card */
+        .room-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-left: 6px solid gray;
+        }
+
+        .room-card h3 {
+            margin-top: 0;
+        }
+
+        /* Room status colors */
+        .available {
+            border-left-color: #22c55e;
+        }
+
+        .occupied {
+            border-left-color: #ef4444;
+        }
+
+        .cleaning {
+            border-left-color: #f59e0b;
+        }
+
+        .maintenance {
+            border-left-color: #64748b;
+        }
+
+        .status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.status-available {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-occupied {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-cleaning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-maintenance {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+.room-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Responsive layout for mobile */
+@media (max-width: 768px) {
+    .room-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+    .room-container {
+        grid-template-columns: 1fr;
+    }
+
+    body {
+        padding: 15px;
+    }
+}
+
+/* Responsive summary cards */
+@media (max-width: 768px) {
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dashboard Summary Cards */
+
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    border-top: 5px solid #2563eb;
+}
+
+.summary-card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.summary-card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 12px 0 0;
+}
+
+/* Summary Card Colors */
+
+.summary-total {
+    border-top-color: #2563eb;
+}
+
+.summary-available {
+    border-top-color: #16a34a;
+}
+
+.summary-occupied {
+    border-top-color: #dc2626;
+}
+
+.summary-cleaning {
+    border-top-color: #f59e0b;
+}
+
+.summary-maintenance {
+    border-top-color: #64748b;
+}    </style>
+</head>
+
+<body>
+
+    <h1>AURO BAY RESORT</h1>
+    <h2>Room Management Dashboard</h2>
+
+    <!-- Summary -->
+<section class="summary-container">
+
+    <div class="summary-card summary-total">
+        <h3>Total Rooms</h3>
+        <p class="summary-number">9</p>
+    </div>
+
+    <div class="summary-card summary-available">
+        <h3>Available</h3>
+        <p class="summary-number">4</p>
+    </div>
+
+    <div class="summary-card summary-occupied">
+        <h3>Occupied</h3>
+        <p class="summary-number">2</p>
+    </div>
+
+    <div class="summary-card summary-cleaning">
+        <h3>Cleaning</h3>
+        <p class="summary-number">1</p>
+    </div>
+
+    <div class="summary-card summary-maintenance">
+        <h3>Maintenance</h3>
+        <p class="summary-number">2</p>
+    </div>
+
+</section>
+
+    <!-- Room Cards -->
+    <section class="room-container">
+
+        <div class="room-card available">
+            <h3>Room 901</h3>
+            <p>Deluxe Room</p>
+            <span class="status-badge status-available">AVAILABLE</span>
+        </div>
+
+        <div class="room-card occupied">
+            <h3>Room 902</h3>
+            <p>Deluxe Room</p>
+            <span class="status-badge status-occupied">OCCUPIED</span>
+        </div>
+
+        <div class="room-card available">
+            <h3>Room 903</h3>
+            <p>Deluxe Room</p>
+            <span class="status-badge status-available">AVAILABLE</span>
+        </div>
+
+        <div class="room-card cleaning">
+            <h3>Room 904</h3>
+            <p>Deluxe Room</p>
+            <span class="status-badge status-cleaning">CLEANING</span>
+        </div>
+
+        <div class="room-card occupied">
+            <h3>Villa 201</h3>
+            <p>Private Pool Villa Room</p>
+            <span class="status-badge status-occupied">OCCUPIED</span>
+        </div>
+
+        <div class="room-card available">
+            <h3>Villa 101</h3>
+            <p>Glass Villa Room</p>
+            <span class="status-badge status-available">AVAILABLE</span>
+        </div>
+
+        <div class="room-card available">
+            <h3>Villa 102</h3>
+            <p>Moon Light Villa Room</p>
+            <span class="status-badge status-available">AVAILABLE</span>
+        </div>
+
+        <div class="room-card maintenance">
+            <h3>Room 401</h3>
+            <p>Standard Room</p>
+            <span class="status-badge status-maintenance">MAINTENANCE</span>
+        </div>
+
+        <div class="room-card maintenance">
+            <h3>Room 402</h3>
+            <p>Standard Room</p>
+            <span class="status-badge status-maintenance">MAINTENANCE</span>
+        </div>
+
+    </section>
+
+</body>
+</html>
