@@ -188,35 +188,44 @@
         <p class="summary-number">9</p>
     </div>
 
-    <div class="summary-card summary-available">
-        <h3>Available</h3>
-        <p class="summary-number">4</p>
-    </div>
+   <div class="summary-card summary-available">
+    <h3>Available</h3>
+    <p id="availableRooms" class="summary-number">4</p>
+</div>
 
     <div class="summary-card summary-occupied">
         <h3>Occupied</h3>
-        <p class="summary-number">2</p>
+        <p id="occupiedRooms" class="summary-number">2</p>
     </div>
 
     <div class="summary-card summary-cleaning">
         <h3>Cleaning</h3>
-        <p class="summary-number">1</p>
+        <p id="cleaningRooms" class="summary-number">1</p>
     </div>
 
     <div class="summary-card summary-maintenance">
         <h3>Maintenance</h3>
-        <p class="summary-number">2</p>
+        <p id="maintenanceRooms" class="summary-number">2</p>
     </div>
 
 </section>
 
+
     <!-- Room Cards -->
     <section class="room-container">
 
-        <div class="room-card available">
+        <div class="room-card available" data-status="available">
             <h3>Room 901</h3>
             <p>Deluxe Room</p>
             <span class="status-badge status-available">AVAILABLE</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+                <option value="available" selected>Available</option>
+                <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+            </select>
         </div>
 
         <div class="room-card occupied">
@@ -268,6 +277,7 @@
         </div>
 
     </section>
+   
 
 </body>
 </html>
