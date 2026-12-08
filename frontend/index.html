@@ -228,55 +228,220 @@
             </select>
         </div>
 
-        <div class="room-card occupied">
+        <div class="room-card occupied" data-status="occupied">
             <h3>Room 902</h3>
             <p>Deluxe Room</p>
-            <span class="status-badge status-occupied">OCCUPIED</span>
+            <span class="status-badge status-occupied">Occupied</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied" selected>Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+               <option value="available">Available</option>
+               </select>
         </div>
 
-        <div class="room-card available">
+        <div class="room-card available" data-status="available">
             <h3>Room 903</h3>
             <p>Deluxe Room</p>
-            <span class="status-badge status-available">AVAILABLE</span>
+            <span class="status-badge status-available">Available</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+               <option value="available" selected>Available</option>
+               </select>
         </div>
 
-        <div class="room-card cleaning">
+        <div class="room-card cleaning" data-status="cleaning">
             <h3>Room 904</h3>
             <p>Deluxe Room</p>
-            <span class="status-badge status-cleaning">CLEANING</span>
+            <span class="status-badge status-cleaning">Cleaning</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied">Occupied</option>
+                <option value="cleaning" selected>Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+               <option value="available">Available</option>
+               </select>
         </div>
 
-        <div class="room-card occupied">
+        <div class="room-card occupied" data-status="occupied">
             <h3>Villa 201</h3>
             <p>Private Pool Villa Room</p>
-            <span class="status-badge status-occupied">OCCUPIED</span>
+            <span class="status-badge status-occupied">Occupied</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied" selected>Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+               <option value="available">Available</option>
+               </select>
+
         </div>
 
         <div class="room-card available">
             <h3>Villa 101</h3>
             <p>Glass Villa Room</p>
-            <span class="status-badge status-available">AVAILABLE</span>
+            <span class="status-badge status-available">Available</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+               <option value="available" selected>Available</option>
+               </select>
         </div>
 
         <div class="room-card available">
             <h3>Villa 102</h3>
             <p>Moon Light Villa Room</p>
-            <span class="status-badge status-available">AVAILABLE</span>
+            <span class="status-badge status-available">Available</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance">Maintenance</option>
+               <option value="available" selected>Available</option>
+               </select>
         </div>
 
         <div class="room-card maintenance">
             <h3>Room 401</h3>
             <p>Standard Room</p>
-            <span class="status-badge status-maintenance">MAINTENANCE</span>
+            <span class="status-badge status-maintenance">Maintenance</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance" selected>Maintenance</option>
+               <option value="available">Available</option>
+               </select>
         </div>
 
         <div class="room-card maintenance">
             <h3>Room 402</h3>
             <p>Standard Room</p>
-            <span class="status-badge status-maintenance">MAINTENANCE</span>
-        </div>
+<span class="status-badge status-maintenance">Maintenance</span>
+            <br><br>
+            <label>Change Status</label>
+            <select class="room-status-select">
+             <option value="occupied">Occupied</option>
+                <option value="cleaning">Cleaning</option>
+                <option value="maintenance" selected>Maintenance</option>
+               <option value="available">Available</option>
+               </select>        </div>
 
     </section>
+ 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const rooms = document.querySelectorAll(".room-card");
+
+    const statuses = [
+        "available",
+        "occupied",
+        "cleaning",
+        "maintenance"
+    ];
+
+    let savedRooms = {};
+
+    try {
+        savedRooms = JSON.parse(
+            localStorage.getItem("abrmsRoomStatuses")
+        ) || {};
+    } catch (error) {
+        savedRooms = {};
+    }
+
+    function updateSummary() {
+
+        const counts = {
+            available: 0,
+            occupied: 0,
+            cleaning: 0,
+            maintenance: 0
+        };
+
+        rooms.forEach(room => {
+            counts[room.dataset.status]++;
+        });
+
+        document.getElementById("availableRooms").textContent = counts.available;
+        document.getElementById("occupiedRooms").textContent = counts.occupied;
+        document.getElementById("cleaningRooms").textContent = counts.cleaning;
+        document.getElementById("maintenanceRooms").textContent = counts.maintenance;
+    }
+
+    function updateRoom(room, status) {
+
+        if (!statuses.includes(status)) return;
+
+        room.dataset.status = status;
+
+        room.classList.remove(...statuses);
+        room.classList.add(status);
+
+        const badge = room.querySelector(".status-badge");
+
+        badge.classList.remove(
+            "status-available",
+            "status-occupied",
+            "status-cleaning",
+            "status-maintenance"
+        );
+
+        badge.classList.add("status-" + status);
+        badge.textContent = status.toUpperCase();
+
+        const roomName = room.querySelector("h3").textContent;
+
+        savedRooms[roomName] = status;
+
+        localStorage.setItem(
+            "abrmsRoomStatuses",
+            JSON.stringify(savedRooms)
+        );
+
+        updateSummary();
+    }
+
+    rooms.forEach(room => {
+
+        const roomName = room.querySelector("h3").textContent;
+
+        const initialStatus =
+            savedRooms[roomName] ||
+            statuses.find(status => room.classList.contains(status)) ||
+            "available";
+
+        const select = room.querySelector(".room-status-select");
+
+        select.value = initialStatus;
+
+        updateRoom(room, initialStatus);
+
+        select.addEventListener("change", function () {
+            updateRoom(room, this.value);
+        });
+
+    });
+
+    updateSummary();
+
+});
+</script>
+
    
 
 </body>
