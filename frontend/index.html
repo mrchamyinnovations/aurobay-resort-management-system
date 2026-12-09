@@ -9,6 +9,8 @@
 
     <style>
 
+        
+
         body {
             font-family: Arial, sans-serif;
             background: #f1f5f9;
@@ -172,7 +174,31 @@
 
 .summary-maintenance {
     border-top-color: #64748b;
-}    </style>
+}    
+
+
+/* Room Search Styling */
+.room-search {
+    margin-bottom: 20px;
+}
+
+.room-search input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.room-search input:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+
+</style>
 </head>
 
 <body>
@@ -185,7 +211,8 @@
 
     <div class="summary-card summary-total">
         <h3>Total Rooms</h3>
-        <p class="summary-number">9</p>
+        <p id="totalRooms" class="summary-number">0</p>
+    
     </div>
 
    <div class="summary-card summary-available">
@@ -212,6 +239,17 @@
 
 
     <!-- Room Cards -->
+
+<!-- Room Search -->
+<section class="room-search">
+    <input
+        type="text"
+        id="roomSearch"
+        placeholder="Search room number... (Example: 901)"
+    >
+</section>
+
+
     <section class="room-container">
 
         <div class="room-card available" data-status="available">
@@ -312,41 +350,16 @@
                <option value="available" selected>Available</option>
                </select>
         </div>
-
-        <div class="room-card maintenance">
-            <h3>Room 401</h3>
-            <p>Standard Room</p>
-            <span class="status-badge status-maintenance">Maintenance</span>
-            <br><br>
-            <label>Change Status</label>
-            <select class="room-status-select">
-             <option value="occupied">Occupied</option>
-                <option value="cleaning">Cleaning</option>
-                <option value="maintenance" selected>Maintenance</option>
-               <option value="available">Available</option>
-               </select>
-        </div>
-
-        <div class="room-card maintenance">
-            <h3>Room 402</h3>
-            <p>Standard Room</p>
-<span class="status-badge status-maintenance">Maintenance</span>
-            <br><br>
-            <label>Change Status</label>
-            <select class="room-status-select">
-             <option value="occupied">Occupied</option>
-                <option value="cleaning">Cleaning</option>
-                <option value="maintenance" selected>Maintenance</option>
-               <option value="available">Available</option>
-               </select>        </div>
-
     </section>
  
 <script>
+
 document.addEventListener("DOMContentLoaded", function () {
 
+    // 1. Select all room cards
     const rooms = document.querySelectorAll(".room-card");
 
+    // 2. Allowed room statuses
     const statuses = [
         "available",
         "occupied",
@@ -354,6 +367,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "maintenance"
     ];
 
+    // 3. Load saved room statuses
     let savedRooms = {};
 
     try {
@@ -364,6 +378,7 @@ document.addEventListener("DOMContentLoaded", function () {
         savedRooms = {};
     }
 
+    // 4. Update dashboard summary
     function updateSummary() {
 
         const counts = {
@@ -383,6 +398,7 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("maintenanceRooms").textContent = counts.maintenance;
     }
 
+    // 5. Update individual room status
     function updateRoom(room, status) {
 
         if (!statuses.includes(status)) return;
@@ -416,6 +432,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateSummary();
     }
 
+    // 6. Initialize all room cards
     rooms.forEach(room => {
 
         const roomName = room.querySelector("h3").textContent;
@@ -437,9 +454,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    updateSummary();
+    // 7. Room Search Functionality
+    const roomSearch = document.getElementById("roomSearch");
 
+    roomSearch.addEventListener("input", function () {
+
+        const searchText = this.value.trim().toLowerCase();
+
+        rooms.forEach(room => {
+
+            const roomName = room.querySelector("h3")
+                .textContent.toLowerCase();
+
+            if (roomName.includes(searchText)) {
+                room.style.display = "";
+            } else {
+                room.style.display = "none";
+            }
+
+        });
+
+    });
+
+    // 8. Initial dashboard calculation
+    updateSummary();
+    const totalRooms = rooms.length;
+    document.getElementById("totalRooms").textContent = rooms.length;
+        
 });
+
 </script>
 
    
