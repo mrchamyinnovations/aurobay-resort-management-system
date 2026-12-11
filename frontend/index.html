@@ -6,269 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AURO BAY RESORT Dashboard</title>
-
-    <style>
-
-        /* Room Type Summary Colors */
-
-        .summary-deluxe {
-        border-top-color: #8b5cf6;
-        }
-
-        .summary-villa {
-        border-top-color: #0891b2;
-        }        
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-            color: #1e293b;
-        }
-
-        h1 {
-            color: #123456;
-        }
-
-        /* Room layout */
-        .room-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        /* Common room card */
-        .room-card {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-            border-left: 6px solid gray;
-        }
-
-        .room-card h3 {
-            margin-top: 0;
-        }
-
-        /* Room status colors */
-        .available {
-            border-left-color: #22c55e;
-        }
-
-        .occupied {
-            border-left-color: #ef4444;
-        }
-
-        .cleaning {
-            border-left-color: #f59e0b;
-        }
-
-        .maintenance {
-            border-left-color: #64748b;
-        }
-
-        .status-badge {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-.status-available {
-    background-color: #dcfce7;
-    color: #166534;
-}
-
-.status-occupied {
-    background-color: #fee2e2;
-    color: #991b1b;
-}
-
-.status-cleaning {
-    background-color: #fef3c7;
-    color: #92400e;
-}
-
-.status-maintenance {
-    background-color: #e5e7eb;
-    color: #374151;
-}
-.room-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-/* Responsive layout for mobile */
-@media (max-width: 768px) {
-    .room-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Small mobile screens */
-@media (max-width: 480px) {
-    .room-container {
-        grid-template-columns: 1fr;
-    }
-
-    body {
-        padding: 15px;
-    }
-}
-
-/* Responsive summary cards */
-@media (max-width: 768px) {
-    .summary-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .summary-container {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Dashboard Summary Cards */
-
-.summary-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin-bottom: 25px;
-}
-
-.summary-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-    border-top: 5px solid #2563eb;
-}
-
-.summary-card h3 {
-    font-size: 14px;
-    color: #64748b;
-    margin: 0;
-}
-
-.summary-card p {
-    font-size: 28px;
-    font-weight: bold;
-    margin: 12px 0 0;
-}
-
-/* Summary Card Colors */
-
-.summary-total {
-    border-top-color: #2563eb;
-}
-
-.summary-available {
-    border-top-color: #16a34a;
-}
-
-.summary-occupied {
-    border-top-color: #dc2626;
-}
-
-.summary-cleaning {
-    border-top-color: #f59e0b;
-}
-
-.summary-maintenance {
-    border-top-color: #64748b;
-}    
-
-
-/* Room Search Styling */
-.room-search {
-    margin-bottom: 20px;
-}
-
-.room-search input {
-    width: 100%;
-    max-width: 400px;
-    padding: 12px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    box-sizing: border-box;
-}
-
-.room-search input:focus {
-    outline: 2px solid #2563eb;
-    border-color: #2563eb;
-}
-
-.summary-available-deluxe {
-    border-top-color: #16a34a;
-}
-
-.summary-available-villa {
-    border-top-color: #0891b2;
-}
-
-
-/* Room Type Filter Styling */
-.room-search select {
-    padding: 12px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 15px;
-    margin-right: 10px;
-    background: white;
-    cursor: pointer;
-}
-/*Booking Management*/
-
-/* Booking Management */
-
-.booking-section {
-    margin-top: 35px;
-}
-
-.booking-form {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    max-width: 500px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
-
-.booking-form label {
-    display: block;
-    margin-top: 15px;
-    font-weight: bold;
-}
-
-.booking-form input,
-.booking-form select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 6px;
-    box-sizing: border-box;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-}
-
-.booking-form button {
-    margin-top: 20px;
-    padding: 12px 20px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-
-
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -411,7 +149,7 @@
                </select>
         </div>
 
-        <div class="room-card occupied" data-room-type="villa">
+        <div class="room-card occupied" data-status="occupied" data-room-type="villa">
             <h3>Villa 201</h3>
             <p>Private Pool Villa Room</p>
             <span class="status-badge status-occupied">Occupied</span>
@@ -426,7 +164,7 @@
 
         </div>
 
-        <div class="room-card available" data-room-type="villa">
+        <div class="room-card available" data-status="available" data-room-type="villa">
             <h3>Villa 101</h3>
             <p>Glass Villa Room</p>
             <span class="status-badge status-available">Available</span>
@@ -440,7 +178,7 @@
                </select>
         </div>
 
-        <div class="room-card available" data-room-type="villa">
+        <div class="room-card available" data-status="available" data-room-type="villa">
             <h3>Villa 102</h3>
             <p>Moon Light Villa Room</p>
             <span class="status-badge status-available">Available</span>
@@ -495,7 +233,8 @@
                min="1" value="1" required>
 
         <label>Booking Source</label>
-        <select id="bookingSource">
+        <select id="bookingSource" required>
+    <option value="" selected disabled>Select Source of Booking</option>
             <option value="Walkins">Walkins</option>
             <option value="Agoda">Agoda</option>
             <option value="Booking.com">Booking.com</option>
@@ -516,206 +255,38 @@
 
 </form>
 
+
+
+<!-- Booking Records Table -->
+
+<div class="booking-list-section">
+
+    <h3>Booking Records</h3>
+
+    <table class="booking-table">
+
+        <thead>
+            <tr>
+                <th>Guest Name</th>
+                <th>Mobile</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Guests</th>
+                <th>Source</th>
+            </tr>
+        </thead>
+
+        <tbody id="bookingTableBody">
+            <!-- Booking records will appear here -->
+        </tbody>
+
+    </table>
+
+</div>
 </section>
 
- 
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // 1. Select all room cards
-    const rooms = document.querySelectorAll(".room-card");
-
-    // 2. Allowed room statuses
-    const statuses = [
-        "available",
-        "occupied",
-        "cleaning",
-        "maintenance"
-    ];
-
-    // 3. Load saved room statuses
-    let savedRooms = {};
-
-    try {
-        savedRooms = JSON.parse(
-            localStorage.getItem("abrmsRoomStatuses")
-        ) || {};
-    } catch (error) {
-        savedRooms = {};
-    }
-
-    // 4. Update dashboard summary
-        function updateSummary() {
-        document.getElementById("totalRooms").textContent = rooms.length;
-
-        // Calculate Deluxe and Villa room counts
-        const deluxeCount = document.querySelectorAll(
-        '.room-card[data-room-type="deluxe"]'
-        ).length;
-
-        const villaCount = document.querySelectorAll(
-        '.room-card[data-room-type="villa"]'
-        ).length;
-
-        // Display room type counts
-        document.getElementById("deluxeRooms").textContent = deluxeCount;
-        document.getElementById("villaRooms").textContent = villaCount;
-
-        const counts = {
-        
-            available: 0,
-            occupied: 0,
-            cleaning: 0,
-            maintenance: 0
-        };
-
-        rooms.forEach(room => {
-            counts[room.dataset.status]++;
-        });
-
-        document.getElementById("availableRooms").textContent = counts.available;
-        document.getElementById("occupiedRooms").textContent = counts.occupied;
-        document.getElementById("cleaningRooms").textContent = counts.cleaning;
-        document.getElementById("maintenanceRooms").textContent = counts.maintenance;
-    // Calculate available Deluxe rooms
-        const availableDeluxe = document.querySelectorAll(
-        '.room-card[data-room-type="deluxe"][data-status="available"]'
-        ).length;
-
-    // Calculate available Villa rooms
-        const availableVilla = document.querySelectorAll(
-        '.room-card[data-room-type="villa"][data-status="available"]'
-        ).length;
-
-        // Display available room counts
-        document.getElementById("availableDeluxe").textContent = availableDeluxe;
-        document.getElementById("availableVilla").textContent = availableVilla;
-    }
-
-    // 5. Update individual room status
-    function updateRoom(room, status) {
-
-        if (!statuses.includes(status)) return;
-
-        room.dataset.status = status;
-
-        room.classList.remove(...statuses);
-        room.classList.add(status);
-
-        const badge = room.querySelector(".status-badge");
-
-        badge.classList.remove(
-            "status-available",
-            "status-occupied",
-            "status-cleaning",
-            "status-maintenance"
-        );
-
-        badge.classList.add("status-" + status);
-        badge.textContent = status.toUpperCase();
-
-        const roomName = room.querySelector("h3").textContent;
-
-        savedRooms[roomName] = status;
-
-        localStorage.setItem(
-            "abrmsRoomStatuses",
-            JSON.stringify(savedRooms)
-        );
-
-        updateSummary();
-    }
-
-    // 6. Initialize all room cards
-    rooms.forEach(room => {
-
-        const roomName = room.querySelector("h3").textContent;
-
-        const initialStatus =
-            savedRooms[roomName] ||
-            statuses.find(status => room.classList.contains(status)) ||
-            "available";
-
-        const select = room.querySelector(".room-status-select");
-
-        select.value = initialStatus;
-
-        updateRoom(room, initialStatus);
-
-        select.addEventListener("change", function () {
-            updateRoom(room, this.value);
-        });
-
-    });
-
-    // 7. Room Search Functionality
-
-   
-// 7. Room Type Filter and Search
-
-const roomSearch = document.getElementById("roomSearch");
-const roomTypeFilter = document.getElementById("roomTypeFilter");
-
-function filterRooms() {
-
-    const searchText = roomSearch.value.trim().toLowerCase();
-    const selectedType = roomTypeFilter.value;
-
-    rooms.forEach(room => {
-
-        const roomName = room.querySelector("h3")
-            .textContent.toLowerCase();
-
-        const roomType = room.dataset.roomType;
-
-        const matchesSearch = roomName.includes(searchText);
-
-        const matchesType =
-            selectedType === "all" ||
-            roomType === selectedType;
-
-        if (matchesSearch && matchesType) {
-            room.style.display = "";
-        } else {
-            room.style.display = "none";
-        }
-
-    });
-
-}
-
-// Search by room number
-roomSearch.addEventListener("input", filterRooms);
-
-// Filter by room type
-roomTypeFilter.addEventListener("change", filterRooms);
-
-// 8. Booking Form Validation
-
-const bookingForm = document.getElementById("bookingForm");
-
-bookingForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const checkIn = document.getElementById("checkIn").value;
-    const checkOut = document.getElementById("checkOut").value;
-
-    // Check-out must be after check-in
-    if (new Date(checkOut) <= new Date(checkIn)) {
-        alert("Check-out date must be after check-in date.");
-        return;
-    }
-
-    alert("Booking form validation successful!");
-
-});
-    // 8. Initial dashboard calculation
-    updateSummary();        
-});
-
-</script>
+ <script src="script.js"></script>
 
    
 
