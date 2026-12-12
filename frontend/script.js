@@ -175,6 +175,12 @@ roomTypeFilter.addEventListener("change", filterRooms);
 
     const bookingForm = document.getElementById("bookingForm");
     const bookingTableBody = document.getElementById("bookingTableBody");
+    const bookingFormTitle = document.getElementById("bookingFormTitle");
+    const saveBookingButton = document.getElementById("saveBooking");
+    const cancelEditButton = document.getElementById("cancelEdit");
+
+// Store the booking currently being edited
+let editingBookingId = null;
 
     // Load previously saved bookings
     let bookings = [];
@@ -191,6 +197,39 @@ roomTypeFilter.addEventListener("change", filterRooms);
     } catch (error) {
         bookings = [];
     }
+    // Generate unique Booking ID
+    function generateBookingId() {
+        let bookingId;
+        do{
+            bookingId = "ABR-"+Date.now()+ "-" +Math.floor(Math.random()*10000);
+        }while(bookings.some(booking=>booking.bookingId===bookingId));
+            return bookingId;
+        }
+    
+    
+
+// Add ID and status to existing bookings
+const usedBookingIds = new Set();
+bookings.forEach(booking => {
+    // Generate a new ID if missing or duplicated
+    if (!booking.bookingId || usedBookingIds.has(booking.bookingId) 
+    ){
+        booking.bookingId = generateBookingId();
+    }    
+        // Ensure the generated ID is unique
+        while(usedBookingIds.has(booking.bookingId)){
+            booking.bookingId = generateBookingId();
+        }
+        // Remember this ID
+        usedBookingIds.add(booking.bookingId);
+
+        // Add default status if missing
+        if(!booking.status){
+            booking.status = "Confirmed";
+        }
+    });
+    // Save updated bookings
+        localStorage.setItem("abrmsBookings",JSON.stringify(bookings));
 
     // Display booking records
     function displayBookings() {
@@ -202,7 +241,7 @@ roomTypeFilter.addEventListener("change", filterRooms);
             const row = document.createElement("tr");
             const cell = document.createElement("td");
 
-            cell.colSpan = 7;
+            cell.colSpan = 10;
             cell.textContent = "No bookings available";
 
             row.appendChild(cell);
@@ -211,18 +250,20 @@ roomTypeFilter.addEventListener("change", filterRooms);
             return;
         }
 
-        bookings.forEach(booking => {
-
+            bookings.forEach((booking, index) => {
             const row = document.createElement("tr");
 
             const values = [
+                booking.bookingId,
                 booking.guestName,
                 booking.guestPhone,
                 booking.bookingRoom,
                 booking.checkIn,
                 booking.checkOut,
                 booking.guestCount,
-                booking.bookingSource
+                booking.bookingSource,
+                booking.status
+
             ];
 
             values.forEach(value => {
@@ -234,10 +275,45 @@ roomTypeFilter.addEventListener("change", filterRooms);
 
             });
 
-            bookingTableBody.appendChild(row);
+            // Create Cancel button
+                const actionCell = document.createElement("td");
+                const cancelButton = document.createElement("button");
+                 if (booking.status === "Cancelled") {
 
-        });
+            cancelButton.textContent = "Cancelled";
+            cancelButton.disabled = true;
+
+        } else {
+
+            cancelButton.textContent = "Cancel";
+
+            cancelButton.addEventListener("click", function () {
+
+                const confirmCancel = confirm(
+                    "Are you sure you want to cancel this booking?"
+                );
+
+    if (confirmCancel) {
+
+    bookings[index].status = "Cancelled";
+
+    localStorage.setItem(
+    "abrmsBookings",
+    JSON.stringify(bookings)
+);
+
+displayBookings();
+
+alert("Booking cancelled successfully!");
     }
+});
+        }
+    actionCell.appendChild(cancelButton);
+    row.appendChild(actionCell);
+    bookingTableBody.appendChild(row);
+
+});
+}
 
     // Save booking when the form is submitted
     bookingForm.addEventListener("submit", function(event) {
@@ -280,6 +356,7 @@ roomTypeFilter.addEventListener("change", filterRooms);
 const isRoomBooked = bookings.some(booking => {
 
     return (
+        booking.status !== "Cancelled" &&
         booking.bookingRoom === bookingRoom &&
         checkIn < booking.checkOut &&
         checkOut > booking.checkIn
@@ -296,13 +373,16 @@ if (isRoomBooked) {
 
         // Create booking object
         const newBooking = {
+            bookingId: generateBookingId(),
             guestName: guestName,
             guestPhone: guestPhone,
             bookingRoom: bookingRoom,
             checkIn: checkIn,
             checkOut: checkOut,
             guestCount: guestCount,
-            bookingSource: bookingSource
+            bookingSource: bookingSource,
+            status: "Confirmed"
+
         };
                // Save booking in localStorage
         try {
@@ -321,6 +401,8 @@ if (isRoomBooked) {
             alert("Unable to save booking. Please try again.");
             return;
         }
+
+        
 
         // Update booking table
         displayBookings();

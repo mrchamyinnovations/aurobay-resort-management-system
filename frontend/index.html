@@ -201,8 +201,7 @@
     <h2>Booking Management</h2>
 
         <form class="booking-form" id="bookingForm">
-        <h3>New Guest Booking</h3>
-
+        <h3 id="bookingFormTitle">New Guest Booking</h3>    
         <label>Guest Name</label>
         <input type="text" id="guestName" placeholder="Enter guest name" required>
 
@@ -242,14 +241,11 @@
             <option value="Gobibo">Gobibo</option>
             <option value="ClearTrip">ClearTrip</option>
             <option value="OfficialWebsite">OfficialWebsite</option>
-
-
-            
         </select>
+        <button type="submit" id="saveBooking">Save Booking</button>
+        <button type="button" id="cancelEdit" hidden>Cancel Edit</button>
 
-        <button type="submit" id="saveBooking">
-            Save Booking
-        </button>
+
 
         
 
@@ -267,6 +263,7 @@
 
         <thead>
             <tr>
+                <th>Booking ID</th>
                 <th>Guest Name</th>
                 <th>Mobile</th>
                 <th>Room</th>
@@ -274,6 +271,8 @@
                 <th>Check-out</th>
                 <th>Guests</th>
                 <th>Source</th>
+                <th>Status</th>
+                <th>Action</th>
             </tr>
         </thead>
 
