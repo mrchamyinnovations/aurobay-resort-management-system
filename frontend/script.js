@@ -275,45 +275,89 @@ bookings.forEach(booking => {
 
             });
 
-            // Create Cancel button
-                const actionCell = document.createElement("td");
-                const cancelButton = document.createElement("button");
-                 if (booking.status === "Cancelled") {
 
-            cancelButton.textContent = "Cancelled";
-            cancelButton.disabled = true;
+// Create Action buttons
+const actionCell = document.createElement("td");
 
-        } else {
+// EDIT BUTTON
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+editButton.type = "button";
+editButton.disabled = booking.status === "Cancelled";
 
-            cancelButton.textContent = "Cancel";
+editButton.addEventListener("click", function () {
 
-            cancelButton.addEventListener("click", function () {
+    // Store selected booking ID
+    editingBookingId = booking.bookingId;
 
-                const confirmCancel = confirm(
-                    "Are you sure you want to cancel this booking?"
-                );
+    // Load existing booking details into form
+    document.getElementById("guestName").value = booking.guestName;
+    document.getElementById("guestPhone").value = booking.guestPhone;
+    document.getElementById("bookingRoom").value = booking.bookingRoom;
+    document.getElementById("checkIn").value = booking.checkIn;
+    document.getElementById("checkOut").value = booking.checkOut;
+    document.getElementById("guestCount").value = booking.guestCount;
+    document.getElementById("bookingSource").value = booking.bookingSource;
 
-    if (confirmCancel) {
+    // Change form title and button text
+    bookingFormTitle.textContent = "Edit Booking";
+    saveBookingButton.textContent = "Update Booking";
 
-    bookings[index].status = "Cancelled";
+    // Show Cancel Edit button
+    cancelEditButton.style.display = "inline-block";
 
-    localStorage.setItem(
-    "abrmsBookings",
-    JSON.stringify(bookings)
-);
+    // Scroll to booking form
+    bookingForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 
-displayBookings();
-
-alert("Booking cancelled successfully!");
-    }
 });
+
+// CANCEL BUTTON
+const cancelButton = document.createElement("button");
+cancelButton.type = "button";
+
+if (booking.status === "Cancelled") {
+
+    cancelButton.textContent = "Cancelled";
+    cancelButton.disabled = true;
+
+} else {
+
+    cancelButton.textContent = "Cancel";
+
+    cancelButton.addEventListener("click", function () {
+
+        const confirmCancel = confirm(
+            "Are you sure you want to cancel this booking?"
+        );
+
+        if (confirmCancel) {
+
+            bookings[index].status = "Cancelled";
+
+            localStorage.setItem(
+                "abrmsBookings",
+                JSON.stringify(bookings)
+            );
+
+            displayBookings();
+
+            alert("Booking cancelled successfully!");
         }
-    actionCell.appendChild(cancelButton);
-    row.appendChild(actionCell);
-    bookingTableBody.appendChild(row);
-
-});
+    });
 }
+
+// Add both buttons to action cell
+actionCell.appendChild(editButton);
+actionCell.appendChild(cancelButton);
+
+row.appendChild(actionCell);
+bookingTableBody.appendChild(row);
+}); // End bookings.forEach()
+
+    } // End displayBookings()
 
     // Save booking when the form is submitted
     bookingForm.addEventListener("submit", function(event) {
@@ -357,7 +401,12 @@ const isRoomBooked = bookings.some(booking => {
 
     return (
         booking.status !== "Cancelled" &&
+
+        // Ignore the booking currently being edited
+        booking.bookingId !== editingBookingId &&
+
         booking.bookingRoom === bookingRoom &&
+
         checkIn < booking.checkOut &&
         checkOut > booking.checkIn
     );
@@ -371,54 +420,101 @@ if (isRoomBooked) {
 }
 
 
-        // Create booking object
-        const newBooking = {
-            bookingId: generateBookingId(),
-            guestName: guestName,
-            guestPhone: guestPhone,
-            bookingRoom: bookingRoom,
-            checkIn: checkIn,
-            checkOut: checkOut,
-            guestCount: guestCount,
-            bookingSource: bookingSource,
-            status: "Confirmed"
+// Create booking data
+const bookingData = {
+    guestName: guestName,
+    guestPhone: guestPhone,
+    bookingRoom: bookingRoom,
+    checkIn: checkIn,
+    checkOut: checkOut,
+    guestCount: guestCount,
+    bookingSource: bookingSource
+};
 
-        };
-               // Save booking in localStorage
-        try {
+// Save or Update Booking
+try {
 
-            const updatedBookings = [...bookings, newBooking];
+    if (editingBookingId !== null) {
 
-            localStorage.setItem(
-                "abrmsBookings",
-                JSON.stringify(updatedBookings)
-            );
+        // Find existing booking
+        const bookingIndex = bookings.findIndex(
+            booking => booking.bookingId === editingBookingId
+        );
 
-            bookings = updatedBookings;
-
-        } catch (error) {
-
-            alert("Unable to save booking. Please try again.");
+        if (bookingIndex === -1) {
+            alert("Booking not found. Please refresh the page.");
             return;
         }
 
-        
+        // Update existing booking
+        bookings[bookingIndex] = {
+            ...bookings[bookingIndex],
+            ...bookingData
+        };
 
-        // Update booking table
-        displayBookings();
+    } else {
 
-        // Show success message
-        alert("Guest booking saved successfully!");
+        // Create new booking
+        const newBooking = {
+            bookingId: generateBookingId(),
+            ...bookingData,
+            status: "Confirmed"
+        };
 
-        // Clear form after saving
-        bookingForm.reset();
+        bookings.push(newBooking);
+    }
 
-    });
+    // Save to LocalStorage
+    localStorage.setItem(
+        "abrmsBookings",
+        JSON.stringify(bookings)
+    );
 
+} catch (error) {
+
+    alert("Unable to save booking. Please try again.");
+    return;
+}
+
+// Reset editing mode
+const wasEditing = editingBookingId !== null;
+
+editingBookingId = null;
+
+// Reset form
+bookingForm.reset();
+
+bookingFormTitle.textContent = "New Guest Booking";
+saveBookingButton.textContent = "Save Booking";
+cancelEditButton.style.display = "none";
+
+// Refresh booking table
+displayBookings();
+
+// Success message
+if (wasEditing) {
+    alert("Booking updated successfully!");
+} else {
+    alert("Guest booking saved successfully!");
+}
+}); // End bookingForm submit event
+
+cancelEditButton.addEventListener("click", function() {
+editingBookingId = null;
+
+    bookingForm.reset();
+
+    bookingFormTitle.textContent = "New Guest Booking";
+
+    saveBookingButton.textContent = "Save Booking";
+
+    cancelEditButton.style.display = "none";
+
+});
     // Display existing bookings when page loads
     displayBookings();
 
     // Initial dashboard calculation
     updateSummary();
 
-});
+});// End DOMContentLoaded 
