@@ -175,6 +175,8 @@ roomTypeFilter.addEventListener("change", filterRooms);
 
     const bookingForm = document.getElementById("bookingForm");
     const bookingTableBody = document.getElementById("bookingTableBody");
+    // Booking Search Input
+    const bookingSearch = document.getElementById("bookingSearch");
     const bookingFormTitle = document.getElementById("bookingFormTitle");
     const saveBookingButton = document.getElementById("saveBooking");
     const cancelEditButton = document.getElementById("cancelEdit");
@@ -235,14 +237,37 @@ bookings.forEach(booking => {
     function displayBookings() {
 
         bookingTableBody.innerHTML = "";
+        // Get search text
+        const searchText = bookingSearch.value
+        .trim()
+        .toLowerCase();
+    // Booking Search Event
+    bookingSearch.addEventListener("input", function () {
+    displayBookings();
+    });
 
-        if (bookings.length === 0) {
+    // Filter booking records
+    const filteredBookings = bookings.filter(booking => {
+
+    return (
+        String(booking.bookingId || "").toLowerCase().includes(searchText) ||
+
+        String(booking.guestName || "").toLowerCase().includes(searchText) ||
+
+        String(booking.guestPhone || "").includes(searchText)
+    );
+
+    });
+
+        if (bookings.length === 0 || filteredBookings.length === 0) {
 
             const row = document.createElement("tr");
             const cell = document.createElement("td");
 
             cell.colSpan = 10;
-            cell.textContent = "No bookings available";
+            cell.textContent = bookings.length === 0
+            ? "No bookings available"
+            : "No matching bookings found";
 
             row.appendChild(cell);
             bookingTableBody.appendChild(row);
@@ -250,7 +275,10 @@ bookings.forEach(booking => {
             return;
         }
 
-            bookings.forEach((booking, index) => {
+            filteredBookings.forEach(booking =>{
+            const index = bookings.findIndex(
+            item => item.bookingId === booking.bookingId);
+
             const row = document.createElement("tr");
 
             const values = [
@@ -284,7 +312,6 @@ const editButton = document.createElement("button");
 editButton.textContent = "Edit";
 editButton.type = "button";
 editButton.disabled = booking.status === "Cancelled";
-
 editButton.addEventListener("click", function () {
 
     // Store selected booking ID
@@ -342,7 +369,11 @@ if (booking.status === "Cancelled") {
                 JSON.stringify(bookings)
             );
 
+            // Booking Search Event
+            bookingSearch.addEventListener("input", function () {
             displayBookings();
+
+});
 
             alert("Booking cancelled successfully!");
         }
@@ -433,36 +464,34 @@ const bookingData = {
 
 // Save or Update Booking
 try {
+if (editingBookingId !== null) {
 
-    if (editingBookingId !== null) {
+    const bookingIndex = bookings.findIndex(
+        booking => booking.bookingId === editingBookingId
+    );
 
-        // Find existing booking
-        const bookingIndex = bookings.findIndex(
-            booking => booking.bookingId === editingBookingId
-        );
-
-        if (bookingIndex === -1) {
-            alert("Booking not found. Please refresh the page.");
-            return;
-        }
-
-        // Update existing booking
-        bookings[bookingIndex] = {
-            ...bookings[bookingIndex],
-            ...bookingData
-        };
-
-    } else {
-
-        // Create new booking
-        const newBooking = {
-            bookingId: generateBookingId(),
-            ...bookingData,
-            status: "Confirmed"
-        };
-
-        bookings.push(newBooking);
+    if (bookingIndex === -1) {
+        alert("Booking not found. Please refresh the page.");
+        return;
     }
+
+    // Update existing booking
+    bookings[bookingIndex] = {
+        ...bookings[bookingIndex],
+        ...bookingData
+    };
+
+} else {
+
+    // Create new booking
+    const newBooking = {
+        bookingId: generateBookingId(),
+        ...bookingData,
+        status: "Confirmed"
+    };
+
+    bookings.push(newBooking);
+}
 
     // Save to LocalStorage
     localStorage.setItem(
@@ -511,10 +540,15 @@ editingBookingId = null;
     cancelEditButton.style.display = "none";
 
 });
-    // Display existing bookings when page loads
+// Booking Search Event
+bookingSearch.addEventListener("input", function () {
     displayBookings();
+});
 
-    // Initial dashboard calculation
-    updateSummary();
+// Display existing bookings when page loads
+displayBookings();
 
-});// End DOMContentLoaded 
+// Initial dashboard calculation
+updateSummary();
+
+}); // End DOMContentLoaded

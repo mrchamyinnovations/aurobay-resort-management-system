@@ -289,3 +289,28 @@
 .booking-table tbody tr:nth-child(even) {
     background-color: #f2f2f2;
 }
+
+/* Booking Search */
+
+/* Booking Search Styling */
+
+.booking-search {
+    margin-bottom: 20px;
+}
+
+.booking-search input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.booking-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.2);
+}
+
