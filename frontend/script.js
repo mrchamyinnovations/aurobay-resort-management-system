@@ -311,7 +311,11 @@ const actionCell = document.createElement("td");
 const editButton = document.createElement("button");
 editButton.textContent = "Edit";
 editButton.type = "button";
-editButton.disabled = booking.status === "Cancelled";
+editButton.disabled =
+    booking.status === "Cancelled" ||
+    booking.status === "Checked-in" ||
+    booking.status === "Checked-out";
+
 editButton.addEventListener("click", function () {
 
     // Store selected booking ID
@@ -384,6 +388,109 @@ if (booking.status === "Cancelled") {
 actionCell.appendChild(editButton);
 actionCell.appendChild(cancelButton);
 
+// CHECK-IN BUTTON
+if (booking.status === "Confirmed") {
+
+    const checkInButton = document.createElement("button");
+    checkInButton.textContent = "Check-in";
+    checkInButton.type = "button";
+
+    checkInButton.addEventListener("click", function () {
+
+        const confirmCheckIn = confirm("Confirm guest check-in?");
+
+        if (!confirmCheckIn) return;
+        // Validate check-in date
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const bookingCheckInDate = new Date(booking.checkIn + "T00:00:00");
+        if (today < bookingCheckInDate) {
+        alert("Check-in is available from " + booking.checkIn);
+        return;
+        }
+
+        // Find the selected room
+        const roomCard = Array.from(rooms).find(room => {
+            return room.querySelector("h3").textContent.trim()
+                === booking.bookingRoom;
+        });
+
+        if (!roomCard) {
+            alert("Room not found!");
+            return;
+        }
+
+        // Check room availability
+        if (roomCard.dataset.status !== "available") {
+            alert("This room is not available for check-in!");
+            return;
+        }
+
+        // Update room status
+        updateRoom(roomCard, "occupied");
+
+        // Update booking status
+        bookings[index].status = "Checked-in";
+
+        // Save booking
+        localStorage.setItem(
+            "abrmsBookings",
+            JSON.stringify(bookings)
+        );
+
+        alert("Guest checked-in successfully!");
+
+        displayBookings();
+    });
+
+    actionCell.appendChild(checkInButton);
+}
+
+// CHECK-OUT BUTTON
+
+// CHECK-OUT BUTTON
+if (booking.status === "Checked-in") {
+
+    const checkOutButton = document.createElement("button");
+    checkOutButton.textContent = "Check-out";
+    checkOutButton.type = "button";
+
+    checkOutButton.addEventListener("click", function () {
+
+        const confirmCheckOut = confirm("Confirm guest check-out?");
+
+        if (!confirmCheckOut) return;
+
+        // Find guest room
+        const roomCard = Array.from(rooms).find(room => {
+            return room.querySelector("h3").textContent.trim()
+                === booking.bookingRoom;
+        });
+
+        if (!roomCard) {
+            alert("Room not found!");
+            return;
+        }
+
+        // Update room status
+        updateRoom(roomCard, "cleaning");
+
+        // Update booking status
+        bookings[index].status = "Checked-out";
+
+        // Save booking
+        localStorage.setItem(
+            "abrmsBookings",
+            JSON.stringify(bookings)
+        );
+
+        alert("Guest checked-out successfully!");
+
+        displayBookings();
+    });
+
+    actionCell.appendChild(checkOutButton);
+}
 row.appendChild(actionCell);
 bookingTableBody.appendChild(row);
 }); // End bookings.forEach()
