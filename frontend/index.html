@@ -192,7 +192,45 @@
                </select>
         </div>
     </section>
+<!-- HOUSEKEEPING MANAGEMENT SECTION -->
+<section class="housekeeping-section">
+    <h2>Housekeeping Management</h2>
+    <div class="housekeeping-summary">
+        <div class="summary-card">
+        <h3>Pending Tasks</h3>
+        <p id="pendingTasks">0</p>
+    </div>
 
+    <div class="summary-card">
+        <h3>In Progress</h3>
+        <p id="inProgressTasks">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+    </div>
+</div>
+
+<div class="housekeeping-list">
+    <h3>Housekeeping Task Records</h3>
+    <table class="booking-table">
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Task</th>
+                <th>Assigned Staff</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="housekeepingTableBody">
+            <!-- Tasks will be displayed using JavaScript -->
+        </tbody>
+    </table>
+</div>
+</section>
+<!-- END HOUSEKEEPING MANAGEMENT -->
 
 <!-- Booking Management Section -->
 

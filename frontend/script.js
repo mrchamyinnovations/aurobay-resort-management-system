@@ -1,3 +1,5 @@
+const { stat } = require("node:fs");
+const { json } = require("node:stream/consumers");
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -92,6 +94,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         badge.classList.add("status-" + status);
         badge.textContent = status.toUpperCase();
+        // Keep room status dropdown synchronized
+        const statusSelect = room.querySelector(".room-status-select");
+        if (statusSelect) {
+        statusSelect.value = status;
+        }
 
         const roomName = room.querySelector("h3").textContent;
 
@@ -208,7 +215,231 @@ let editingBookingId = null;
             return bookingId;
         }
     
-    
+// ======================================
+// HOUSEKEEPING MANAGEMENT
+// ======================================
+// Select housekeeping table
+const housekeepingTableBody  = document.getElementById("housekeepingTableBody");
+// Load saved housekeeping tasks
+let housekeepingTasks = [];
+try {
+    housekeepingTasks = JSON.parse(localStorage.getItem("abrmsHousekeepingTasks")) || [];
+if(!Array.isArray(housekeepingTasks)){
+    housekeepingTasks = [];
+}
+} catch (error) {
+    housekeepingTasks = [];
+}
+// Save housekeeping tasks
+function saveHousekeepingTasks(){
+    localStorage.setItem("abrmsHousekeepingTasks",JSON.stringify(housekeepingTasks));
+}
+
+// Update housekeeping dashboard
+function updateHousekeepingSummary(){
+    const pending  = housekeepingTasks.filter(task =>task.status === "Pending").length;
+    const inProgress = housekeepingTasks.filter(task => task.status === "In Progress").length;
+    const completed = housekeepingTasks.filter(task => task.status === "Completed").length;
+
+    document.getElementById("pendingTasks").textContent = pending;
+    document.getElementById("inProgressTasks").textContent = inProgress;
+    document.getElementById("completedTasks").textContent = completed;
+}
+
+// Automatically create housekeeping task
+function createHousekeepingTask(roomName){
+        // Prevent duplicate active cleaning tasks
+        const existingTask  = housekeepingTasks.some(task =>{
+            return (
+                task.room === roomName && (task.status === "Pending" || task.status ==="In Progress")
+            );
+
+        });
+        if(existingTask) return;
+        const newTask = {
+            taskId: Date.now(),
+            room: roomName,
+            task:"Room Cleaning",
+            assignedStaff:"Unassigned",
+            status:"Pending",
+            createdAt: new Date().toLocaleString()
+        };
+ housekeepingTasks.push(newTask);
+
+    saveHousekeepingTasks();
+
+    displayHousekeepingTasks();
+
+    alert("Housekeeping task created for " + roomName);
+
+}
+
+
+// Display housekeeping records
+function displayHousekeepingTasks() {
+
+    housekeepingTableBody.innerHTML = "";
+
+    if (housekeepingTasks.length === 0) {
+
+        const row = document.createElement("tr");
+
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+
+        cell.textContent = "No housekeeping tasks available";
+
+        row.appendChild(cell);
+
+        housekeepingTableBody.appendChild(row);
+
+        updateHousekeepingSummary();
+
+        return;
+    }
+
+    housekeepingTasks.forEach(task => {
+
+        const row = document.createElement("tr");
+
+        // Room
+        const roomCell = document.createElement("td");
+        roomCell.textContent = task.room;
+
+        // Task
+        const taskCell = document.createElement("td");
+        taskCell.textContent = task.task;
+
+        // Assigned Staff
+        const staffCell = document.createElement("td");
+        staffCell.textContent = task.assignedStaff;
+
+        // Status
+        const statusCell = document.createElement("td");
+        statusCell.textContent = task.status;
+
+        // Action
+        const actionCell = document.createElement("td");
+
+        // Assign Staff Button
+        if (task.status !== "Completed") {
+
+            const assignButton = document.createElement("button");
+
+            assignButton.textContent = "Assign Staff";
+            assignButton.type = "button";
+
+            assignButton.addEventListener("click", function () {
+
+                const staffName = prompt(
+                    "Enter housekeeping staff name:"
+                );
+
+                if (!staffName || !staffName.trim()) return;
+
+                task.assignedStaff = staffName.trim();
+
+                saveHousekeepingTasks();
+
+                displayHousekeepingTasks();
+
+            });
+
+            actionCell.appendChild(assignButton);
+
+        }
+
+        // Start Cleaning Button
+        if (task.status === "Pending") {
+
+            const startButton = document.createElement("button");
+
+            startButton.textContent = "Start Cleaning";
+            startButton.type = "button";
+
+            startButton.addEventListener("click", function () {
+
+                if (task.assignedStaff === "Unassigned") {
+
+                    alert("Please assign housekeeping staff first!");
+
+                    return;
+                }
+
+                task.status = "In Progress";
+
+                saveHousekeepingTasks();
+
+                displayHousekeepingTasks();
+
+            });
+
+            actionCell.appendChild(startButton);
+
+        }
+
+        // Complete Cleaning Button
+        if (task.status === "In Progress") {
+
+            const completeButton = document.createElement("button");
+
+            completeButton.textContent = "Complete Cleaning";
+            completeButton.type = "button";
+
+            completeButton.addEventListener("click", function () {
+
+                const confirmComplete = confirm(
+                    "Confirm cleaning completed for " + task.room + "?"
+                );
+
+                if (!confirmComplete) return;
+
+                task.status = "Completed";
+
+                // Find corresponding room
+                const roomCard = Array.from(rooms).find(room => {
+
+                    return room.querySelector("h3").textContent.trim()
+                        === task.room;
+
+                });
+
+                // Make room available
+                if (roomCard) {
+
+                    updateRoom(roomCard, "available");
+
+                }
+
+                saveHousekeepingTasks();
+
+                displayHousekeepingTasks();
+
+                alert(task.room + " is now Available!");
+
+            });
+
+            actionCell.appendChild(completeButton);
+
+        }
+
+        // Append columns
+        row.appendChild(roomCell);
+        row.appendChild(taskCell);
+        row.appendChild(staffCell);
+        row.appendChild(statusCell);
+        row.appendChild(actionCell);
+
+        housekeepingTableBody.appendChild(row);
+
+    });
+
+    updateHousekeepingSummary();
+
+}
+
+}
 
 // Add ID and status to existing bookings
 const usedBookingIds = new Set();
@@ -365,20 +596,9 @@ if (booking.status === "Cancelled") {
         );
 
         if (confirmCancel) {
-
             bookings[index].status = "Cancelled";
-
-            localStorage.setItem(
-                "abrmsBookings",
-                JSON.stringify(bookings)
-            );
-
-            // Booking Search Event
-            bookingSearch.addEventListener("input", function () {
+            localStorage.setItem("abrmsBookings",JSON.stringify(bookings));
             displayBookings();
-
-});
-
             alert("Booking cancelled successfully!");
         }
     });
@@ -445,51 +665,52 @@ if (booking.status === "Confirmed") {
 
     actionCell.appendChild(checkInButton);
 }
-
 // CHECK-OUT BUTTON
+    if (booking.status === "Checked-in") {    
+        const checkOutButton = document.createElement("button");
+        checkOutButton.textContent = "Check-out";
+        checkOutButton.type = "button";
 
-// CHECK-OUT BUTTON
-if (booking.status === "Checked-in") {
+        checkOutButton.addEventListener("click", function () {
 
-    const checkOutButton = document.createElement("button");
-    checkOutButton.textContent = "Check-out";
-    checkOutButton.type = "button";
+            const confirmCheckOut = confirm("Are you sure you want to check-out this guest?");
+            if (!confirmCheckOut) return;
 
-    checkOutButton.addEventListener("click", function () {
-
-        const confirmCheckOut = confirm("Confirm guest check-out?");
-
-        if (!confirmCheckOut) return;
-
-        // Find guest room
-        const roomCard = Array.from(rooms).find(room => {
-            return room.querySelector("h3").textContent.trim()
-                === booking.bookingRoom;
+            // 1. Find guest room
+            const roomCard = Array.from(rooms).find(room => {
+                return room.querySelector("h3").textContent.trim()
+                    === booking.bookingRoom;
         });
 
-        if (!roomCard) {
-            alert("Room not found!");
+            if (!roomCard) {
+                alert("Room not found!");
+                return;
+            }
+
+            // 2. Record actual check-out date and time
+            const actualCheckOut = new Date().toLocaleString();
+            // 3. Update booking status
+            bookings[index].status = "Checked-out";
+            bookings[index].actualCheckOut = actualCheckOut;
+            // 4. Save booking information
+            try{
+                localStorage.setItem("abrmsBookings",JSON.stringify(bookings));
+            }catch(error){
+            alert("Unable to save check-out details!");
             return;
-        }
-
-        // Update room status
-        updateRoom(roomCard, "cleaning");
-
-        // Update booking status
-        bookings[index].status = "Checked-out";
-
-        // Save booking
-        localStorage.setItem(
-            "abrmsBookings",
-            JSON.stringify(bookings)
-        );
-
-        alert("Guest checked-out successfully!");
-
-        displayBookings();
-    });
-
-    actionCell.appendChild(checkOutButton);
+            }
+            // 5. Update room status to cleaning
+            updateRoom(roomCard, "cleaning");
+            // 6. Automatically create housekeeping task
+            createHousekeepingTask(booking.bookingRoom);
+            // 6. Success message
+            alert("Guest checked-out successfully!\n" + "Room: " + booking.bookingRoom + "\nTime: " + actualCheckOut);
+            // 7. Refresh booking records
+            displayBookings();
+            // Display saved housekeeping records
+            displayHousekeepingTasks();
+   });
+           actionCell.appendChild(checkOutButton);
 }
 row.appendChild(actionCell);
 bookingTableBody.appendChild(row);
