@@ -1,6 +1,3 @@
-const { stat } = require("node:fs");
-const { json } = require("node:stream/consumers");
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // 1. Select all room cards
@@ -438,9 +435,6 @@ function displayHousekeepingTasks() {
     updateHousekeepingSummary();
 
 }
-
-}
-
 // Add ID and status to existing bookings
 const usedBookingIds = new Set();
 bookings.forEach(booking => {
@@ -472,11 +466,6 @@ bookings.forEach(booking => {
         const searchText = bookingSearch.value
         .trim()
         .toLowerCase();
-    // Booking Search Event
-    bookingSearch.addEventListener("input", function () {
-    displayBookings();
-    });
-
     // Filter booking records
     const filteredBookings = bookings.filter(booking => {
 
@@ -620,15 +609,27 @@ if (booking.status === "Confirmed") {
         const confirmCheckIn = confirm("Confirm guest check-in?");
 
         if (!confirmCheckIn) return;
+
+        
         // Validate check-in date
         const today = new Date();
         today.setHours(0, 0, 0, 0);
+
+        // Get booking dates
         const bookingCheckInDate = new Date(booking.checkIn + "T00:00:00");
-        if (today < bookingCheckInDate) {
-        alert("Check-in is available from " + booking.checkIn);
-        return;
+        const bookingCheckOutDate = new Date(booking.checkOut + "T00:00:00");
+
+        // Rule 1: Cannot check in before booking date
+        if(today < bookingCheckInDate){
+            alert("Check-in is available from " +booking.checkIn);
+            return;
         }
 
+        // Rule 2: Cannot check in on or after checkout date
+        if(today>=bookingCheckOutDate){
+            alert("This booking has expired. Check-in is not allowed after the check-out date");
+            return;
+        }
         // Find the selected room
         const roomCard = Array.from(rooms).find(room => {
             return room.querySelector("h3").textContent.trim()
@@ -875,6 +876,9 @@ bookingSearch.addEventListener("input", function () {
 
 // Display existing bookings when page loads
 displayBookings();
+
+// Display existing housekeeping tasks
+displayHousekeepingTasks();
 
 // Initial dashboard calculation
 updateSummary();
